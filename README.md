@@ -1,40 +1,120 @@
-# Used Car Price Prediction using Gradient Boosting Regressor
+# 🚗 Used Car Price Prediction using Gradient Boosting Regressor
 
-Estimating a fair selling price for used cars in India with gradient boosting, benchmarked against a random forest on 15,244 CarDekho listings.
+A machine learning project focused on estimating fair selling prices for used cars in India using **Gradient Boosting Regression**.
 
-## Results (3,049 unseen cars)
+The project analyzes **15,244 CarDekho car listings** and compares Gradient Boosting against Random Forest and Linear Regression. It explores data preprocessing, feature engineering, model optimization, and prediction accuracy to develop a reliable used-car price estimation model.
 
-| Model | R² | MAE (₹) | RMSE (₹) | MAPE |
-|---|---|---|---|---|
-| Linear regression | 0.744 | 129,916 | 394,215 | 15.7% |
-| Random forest (default) | 0.933 | 94,002 | **202,411** | 12.6% |
-| Gradient boosting (default) | 0.912 | 105,463 | 231,197 | 13.5% |
-| **Gradient boosting (tuned)** | 0.927 | **92,976** | 210,544 | **12.2%** |
+---
 
-- Tuning cut the boosting model's average error by 12%
-- Boosting is slightly better for ordinary cars, and the random forest is better on a few very expensive ones
-- **Main price drivers:** engine power, car model and vehicle age
+## 📊 Model Performance
 
-![Boosting curve](images/boosting_curve.png)
-![Actual vs predicted](images/actual_vs_predicted.png)
-![Feature importance](images/feature_importance.png)
+The models were evaluated on **3,049 unseen car listings**.
 
-## Workflow
+| Model | R² Score | MAE (₹) | RMSE (₹) | MAPE |
+|---|---:|---:|---:|---:|
+| Linear Regression | 0.744 | 129,916 | 394,215 | 15.7% |
+| Random Forest (Default) | 0.933 | 94,002 | **202,411** | 12.6% |
+| Gradient Boosting (Default) | 0.912 | 105,463 | 231,197 | 13.5% |
+| **Gradient Boosting (Tuned)** | **0.927** | **92,976** | 210,544 | **12.2%** |
 
-1. **Cleaning** – 167 duplicate listings removed, impossible seat counts fixed, units parsed
-2. **EDA** – price drivers, brand tiers, engine size and transmission
-3. **Train/test split** – 80/20
-4. **Feature engineering** – target encoding for brand and model, usage and power ratios, log target
-5. **Training** – gradient boosting, random forest and linear regression
-6. **Tuning** – randomised search over six parameters, plus a check of the learning curve
-7. **Evaluation** – R², MAE, RMSE, MAPE and error by price band
-8. **Inference** – `predict_price()` accepts raw values such as `"1197 CC"`
+### Key Findings
 
-## Run it
+- Hyperparameter tuning reduced the Gradient Boosting model's average prediction error by approximately **12%**.
+- Tuned Gradient Boosting achieved an R² score of **0.927**.
+- Gradient Boosting performs slightly better for ordinary cars, while Random Forest performs better on some very expensive vehicles.
+- **Major price determinants:** Engine power, car model, and vehicle age.
+- The tuned Gradient Boosting model achieved a lower MAE and MAPE than the default Random Forest model.
 
-```bash
-pip install -r requirements.txt
-jupyter notebook notebooks/used_car_price_gradient_boosting.ipynb
-```
+---
 
-**Tech stack:** Python, pandas, NumPy, Matplotlib, seaborn, scikit-learn
+## 📈 Visualizations
+
+The project includes visualizations to examine the boosting process, compare predicted and actual prices, and understand the contribution of individual features.
+
+### 1. Gradient Boosting Learning Curve
+
+![Boosting Curve](images/boosting_curve.png)
+
+### 2. Actual vs Predicted Prices
+
+![Actual vs Predicted](images/actual_vs_predicted.png)
+
+### 3. Feature Importance
+
+![Feature Importance](images/feature_importance.png)
+
+---
+
+## ⚙️ Project Workflow
+
+The project follows a systematic machine learning pipeline.
+
+### 1. Data Cleaning and Preprocessing
+- Removed 167 duplicate car listings.
+- Corrected impossible seat-count values.
+- Parsed vehicle specifications and converted measurement units into usable numerical features.
+
+### 2. Exploratory Data Analysis (EDA)
+- Investigated the relationship between selling prices and vehicle characteristics.
+- Analyzed brand categories, engine sizes, and transmission types.
+- Identified important patterns affecting used-car prices.
+
+### 3. Train-Test Split
+- Divided the dataset using an 80:20 ratio.
+- Reserved unseen records for evaluating model generalization.
+
+### 4. Feature Engineering
+- Applied target encoding to car brands and models.
+- Created vehicle usage and engine-power-related ratios.
+- Applied a logarithmic transformation to the target variable.
+
+### 5. Model Training
+
+Developed and compared three regression approaches:
+- Linear Regression
+- Random Forest Regressor
+- Gradient Boosting Regressor
+
+### 6. Hyperparameter Tuning
+- Applied randomized search across six hyperparameters.
+- Examined the learning curve to assess model behaviour.
+- Selected an improved Gradient Boosting configuration.
+
+### 7. Model Evaluation
+
+Compared the models using:
+- R² Score
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- Mean Absolute Percentage Error (MAPE)
+- Prediction errors across different price ranges
+
+### 8. Price Prediction
+
+Implemented a custom prediction function:
+
+`predict_price()`
+
+The function accepts raw vehicle specifications, including engine-capacity values such as `"1197 CC"`, and estimates the corresponding selling price.
+
+---
+
+## 🗂️ Project Structure
+
+```text
+Used-Car-Price-Prediction-using-Gradient-Boosting-Regressor/
+│
+├── data/
+│   └── <dataset-file>
+│
+├── notebooks/
+│   └── used_car_price_gradient_boosting.ipynb
+│
+├── images/
+│   ├── boosting_curve.png
+│   ├── actual_vs_predicted.png
+│   └── feature_importance.png
+│
+├── requirements.txt
+│
+└── README.md
